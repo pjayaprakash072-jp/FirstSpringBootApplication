@@ -1,0 +1,21 @@
+1. Dependencies
+  . H2 in-memory database(in-memory :- database exists in applicaion memeory, application shuts down, the data is lost.)
+  - config( application.properties)
+    # Application name
+    spring.application.name=ecom-proj
+    
+    #H2 Database configuration
+    spring.datasource.url=jdbc:h2:mem:product                       // Create an in-memory database named product.
+    spring.datasource.driver-class-name=org.h2.Driver               // Specifies the H2 JDBC driver
+    spring.datasource.username=sa                                   // Default H2 username.
+    spring.datasource.password=                                     // Empty password by default
+
+    #Hibernate / JPA configuraion 
+    spring.jpa.show-sql=true                                        // Displays SQL Queries in the console.
+    spring.jpa.hibernate.ddl-auto=update                            // Updates database tables based on entity changes.
+
+    #Enable H2 Console
+    spring.h2.console.enabled=ture                                  // Enables the H2 web console
+    spring.h2.console.path=/h2-console                              // Defines the console URL
+    
+    - Accessing the H2 databse : localhost:8080/h2-console
