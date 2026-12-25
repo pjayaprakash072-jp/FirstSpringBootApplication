@@ -4,16 +4,21 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.jp.ecom_proj.model.Product;
 import com.jp.ecom_proj.service.ProductService;
 
 @RestController
 @RequestMapping("/api")
+@CrossOrigin("http://localhost:5173")
 public class ProductController {
   
   private final ProductService service;
@@ -41,5 +46,19 @@ public class ProductController {
     }
     else return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
+  }
+
+  @PostMapping("/product")
+  public ResponseEntity<?> addProduct(@RequestPart("product") Product product, @RequestPart("imageFile") MultipartFile imageFile){
+
+    try {
+
+      Product product1 = service.addProduct(product,imageFile);
+
+      // return new ResponseEntity<>(product1, HttpStatus.OK);  OR
+      return ResponseEntity.status(HttpStatus.OK).body(product1);
+    } catch (Exception e) {
+      return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 }
