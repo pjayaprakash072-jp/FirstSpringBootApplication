@@ -19,5 +19,9 @@ public class ProductService {
   public List<Product> getProducts() {
     return repo.findAll();
   }
+
+  public Product getProductById(int productId) {
+    return repo.findById(productId).orElse(null);
+  }
   
 }
